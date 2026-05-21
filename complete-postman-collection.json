@@ -1,0 +1,309 @@
+{
+  "info": {
+    "name": "Employee GraphQL API - Complete Collection",
+    "description": "Complete collection of GraphQL requests for Employee Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { createEmployee(input: { employeeCode: \\\"EMP001\\\", firstName: \\\"John Doe\\\", email: \\\"john@example.com\\\", employeeStatus: \\\"Active\\\", location: \\\"New York\\\", contact: \\\"1234567890\\\" }) { id employeeCode firstName email employeeStatus location contact createdAt } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "2. Create User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { createUser(input: { employeeId: 1, userName: \\\"johndoe\\\", password: \\\"password123\\\" }) { id employeeId userName isActive createdAt } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "3. Login User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { login(userName: \\\"johndoe\\\", password: \\\"password123\\\") { token user { id userName employee { firstName email } } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "4. Create Employee Organization",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { createEmployeeOrg(input: { employeeId: 1, reportingManager: 2, hr: 3, functionalHead: 4 }) { id employeeId reportingManager hr functionalHead isActive createdAt } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "5. Create Employee Confirmation",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { createEmployeeConfirmation(input: { employeeId: 1, confirmationStatus: \\\"Confirmed\\\", remark: \\\"Employee confirmed after probation period\\\" }) { id employeeId confirmationStatus remark isActive createdAt } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "6. Get All Employees",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { employees { id employeeCode firstName email employeeStatus location contact employeeOrg { reportingManager hr functionalHead } user { userName } confirmations { confirmationStatus remark } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "7. Get Employee by ID",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { employee(id: \\\"1\\\") { id employeeCode firstName email employeeStatus location contact employeeOrg { reportingManager hr functionalHead } user { userName } confirmations { confirmationStatus remark } separations { separationType reason } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "8. Update Employee",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { updateEmployee(id: \\\"1\\\", input: { employeeCode: \\\"EMP001\\\", firstName: \\\"John Smith\\\", email: \\\"johnsmith@example.com\\\", employeeStatus: \\\"Active\\\", location: \\\"California\\\", contact: \\\"9876543210\\\" }) { id employeeCode firstName email location contact } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "9. Create Employee Separation",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { createEmployeeSeparation(input: { employeeId: 1, separationType: \\\"Resignation\\\", reason: \\\"Better opportunity\\\", approvedBy: 2 }) { id employeeId separationType reason approvedBy isActive createdAt } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "10. Get All Users",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { users { id employeeId userName isActive createdAt employee { firstName email employeeStatus } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "11. Get All Employee Organizations",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { employeeOrgs { id employeeId reportingManager hr functionalHead isActive createdAt employee { firstName email employeeCode } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "12. Get All Employee Confirmations",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { employeeConfirmations { id employeeId confirmationStatus remark createdAt employee { firstName employeeCode } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "13. Get All Employee Separations",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { employeeSeparations { id employeeId separationType reason approvedBy createdBy createdAt employee { firstName employeeCode email } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "14. Update User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { updateUser(id: \\\"1\\\", input: { employeeId: 1, userName: \\\"john.updated\\\", password: \\\"newpassword123\\\" }) { id userName employee { firstName email } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "15. Update Employee Organization",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { updateEmployeeOrg(id: \\\"1\\\", input: { employeeId: 1, reportingManager: 5, hr: 6, functionalHead: 7 }) { id employeeId reportingManager hr functionalHead employee { firstName } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "16. Update Employee Confirmation",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { updateEmployeeConfirmation(id: \\\"1\\\", input: { employeeId: 1, confirmationStatus: \\\"Confirmed\\\", remark: \\\"Successfully completed probation period\\\" }) { id confirmationStatus remark employee { firstName employeeCode } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "17. Update Employee Separation",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { updateEmployeeSeparation(id: \\\"1\\\", input: { employeeId: 1, separationType: \\\"Termination\\\", reason: \\\"Performance issues\\\", approvedBy: 3 }) { id separationType reason approvedBy employee { firstName employeeCode } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "18. Create Multiple Employees",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { emp1: createEmployee(input: { employeeCode: \\\"EMP002\\\", firstName: \\\"Jane Smith\\\", email: \\\"jane@example.com\\\", employeeStatus: \\\"Active\\\", location: \\\"Boston\\\", contact: \\\"2345678901\\\" }) { id employeeCode firstName } emp2: createEmployee(input: { employeeCode: \\\"EMP003\\\", firstName: \\\"Mike Johnson\\\", email: \\\"mike@example.com\\\", employeeStatus: \\\"Active\\\", location: \\\"Chicago\\\", contact: \\\"3456789012\\\" }) { id employeeCode firstName } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "19. Get Employee with All Relations",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { employee(id: \\\"1\\\") { id employeeCode firstName email employeeStatus location contact createdAt employeeOrg { id reportingManager hr functionalHead isActive createdAt } user { id userName isActive createdAt } confirmations { id confirmationStatus remark isActive createdAt } separations { id separationType reason approvedBy isActive createdAt } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "20. Multiple Queries in One Request",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { allEmployees: employees { id firstName email } allUsers: users { id userName employee { firstName } } allConfirmations: employeeConfirmations { confirmationStatus employee { firstName } } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "21. Delete Employee",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { deleteEmployee(id: \\\"2\\\") }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "22. Delete User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { deleteUser(id: \\\"2\\\") }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "23. Delete Employee Organization",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { deleteEmployeeOrg(id: \\\"1\\\") }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "24. Delete Employee Confirmation",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { deleteEmployeeConfirmation(id: \\\"1\\\") }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "25. Delete Employee Separation",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { deleteEmployeeSeparation(id: \\\"1\\\") }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    }
+  ]
+}

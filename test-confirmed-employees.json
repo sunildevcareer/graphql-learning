@@ -1,0 +1,12 @@
+{
+  "name": "Get Confirmed Employee IDs",
+  "request": {
+    "method": "POST",
+    "header": [{"key": "Content-Type", "value": "application/json"}],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"query\": \"query { confirmedEmployeeIds }\"\n}"
+    },
+    "url": "http://localhost:4000/graphql"
+  }
+}
